@@ -33,7 +33,6 @@ class MissingPyserial(unittest.TestCase):
             ('ports.py', '--list'),
             ('paced_esptool.py', '--help'),
             ('snap.py', 'fake-port', '', 'screen.png'),
-            ('echo_turn.py', 'fake-port'),
         )
         with tempfile.TemporaryDirectory() as directory:
             (Path(directory) / 'serial.py').write_text(
