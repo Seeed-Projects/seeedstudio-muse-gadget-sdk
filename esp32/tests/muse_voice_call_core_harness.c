@@ -270,11 +270,11 @@ static int mode_time(void)
 
 static muse_vc_turns_t s_turns;
 
-/* admission CALL_ID DEVICE_ID GREETING, endcall CALL_ID THREAD WALL_MS ELAPSED_MS */
-static int mode_admission(const char *id, const char *dev, int greeting)
+/* admission CALL_ID DEVICE_ID GREETING SCREEN, endcall CALL_ID THREAD WALL_MS ELAPSED_MS */
+static int mode_admission(const char *id, const char *dev, int greeting, int screen)
 {
     char out[MUSE_VC_ADMISSION_MAX];
-    if (!muse_vc_admission(id, dev, greeting, out, sizeof(out))) {
+    if (!muse_vc_admission(id, dev, greeting, screen, out, sizeof(out))) {
         printf("!toolong\n");
         return 0;
     }
@@ -535,6 +535,62 @@ static void unit_lifecycle(void)
     t = now;
     assert(muse_vc_call_poll(&c, t + LIMITS.idle_us) == 0);
     assert(muse_vc_call_poll(&c, t + LIMITS.idle_us + 1) != 0 && c.reason == MUSE_VC_END_IDLE);
+
+    /* Working: a live call with a caller turn not yet settled. A settlement
+     * with handoffs pending (a spoken approval prompt) leaves Muse waiting on
+     * the caller, not working; one reporting nothing pending retires every
+     * turn, including one Muse never settled by name. Malformed or absent
+     * counts change nothing (older VMs: only named settlements retire). */
+#define SETTLED_PENDING(sub, n) feed(&c, "{\"type\":\"hatch.voice.turn_settled\",\"event_id\":\"e\",\"response_message_id\":\"" \
+                                     sub "\",\"async_handoffs_pending\":" n "}", now)
+    go_live(&c, &now);
+    assert(!muse_vc_call_working(&c));
+    STARTED("w1", "iw1");
+    assert(muse_vc_call_working(&c));
+    SETTLED_PENDING("w1", "1");          /* approval prompt: waiting on the caller */
+    assert(c.turns->n_active == 0 && !muse_vc_call_working(&c));
+    STARTED("w0", "iw0");
+    assert(muse_vc_call_working(&c));
+    SETTLED_PENDING("prompt", "2");      /* a boundary naming none of the caller's turns */
+    assert(c.turns->n_active == 1 && !muse_vc_call_working(&c));   /* open, but waiting on the caller */
+    STARTED("w0", "iw0");                /* a repeated start isn't a new turn */
+    assert(!muse_vc_call_working(&c));
+    t = now;
+    assert(muse_vc_call_poll(&c, t + LIMITS.idle_us + 1) == 0);   /* the open turn still holds the idle limit */
+    SETTLED_PENDING("w0", "1");
+    assert(c.turns->n_active == 0);
+    STARTED("w2", "iw2");                /* the caller's answer */
+    STARTED("w3", "iw3");                /* a question asked while the handoff runs */
+    assert(muse_vc_call_working(&c));
+    SETTLED_PENDING("w2", "\"0\"");    /* not a number: only the named turn settles */
+    assert(c.turns->n_active == 1 && muse_vc_call_working(&c));
+    SETTLED_PENDING("w2", "-1");
+    SETTLED_PENDING("w2", "0.5");
+    SETTLED_PENDING("w2", "-0");         /* only plain digits count */
+    SETTLED_PENDING("w2", "0.0");
+    SETTLED_PENDING("w2", "1e-999");
+    SETTLED_PENDING("w2", "4294967296");
+    SETTLED("w2");                       /* no field: as before */
+    assert(c.turns->n_active == 1);
+    SETTLED_PENDING("w9", "0");          /* w3 has no reply yet: it stays */
+    assert(c.turns->n_active == 1);
+    SETTLED_PENDING("w2", "0");          /* a repeat of w2's settlement changes nothing */
+    assert(c.turns->n_active == 1 && muse_vc_call_working(&c));
+    feed(&c, "{\"type\":\"response.created\",\"event_id\":\"e\",\"response\":{\"id\":\"rw3\"}}", now);
+    feed(&c, "{\"type\":\"response.done\",\"event_id\":\"e\",\"response\":{\"id\":\"rw3\"}}", now);
+    SETTLED_PENDING("w9", "0");          /* nothing pending: w3 retires too */
+    assert(c.turns->n_active == 0 && !muse_vc_call_working(&c));
+    t = now;
+    assert(muse_vc_call_poll(&c, t + LIMITS.idle_us) == 0);   /* a fresh idle window */
+    STARTED("w3", "iw3");                /* settled before: not active again */
+    assert(!muse_vc_call_working(&c));
+    STARTED("w4", "iw4");
+    muse_vc_call_hang_up(&c, MUSE_VC_END_LOCAL, now);
+    assert(!muse_vc_call_working(&c));   /* only a live call works */
+    go_live(&c, &now);
+    assert(!muse_vc_call_working(&c));   /* a new call starts with nothing open */
+#undef SETTLED_PENDING
+
     go_live(&c, &now);
     STARTED("s1", "i1");
     for (t = now; t <= now + LIMITS.max_us; t += 10000000) {
@@ -761,7 +817,7 @@ int main(int argc, char **argv)
     if (!strcmp(m, "resample") && argc == 5) return mode_resample(atoi(argv[2]), atoi(argv[3]), (size_t)atol(argv[4]));
     if (!strcmp(m, "down") && argc == 4) return mode_down((unsigned)atoi(argv[2]), argv[3]);
     if (!strcmp(m, "time")) return mode_time();
-    if (!strcmp(m, "admission") && argc == 5) return mode_admission(argv[2], argv[3], atoi(argv[4]));
+    if (!strcmp(m, "admission") && argc == 6) return mode_admission(argv[2], argv[3], atoi(argv[4]), atoi(argv[5]));
     if (!strcmp(m, "endcall") && argc == 6) return mode_endcall(argv[2], argv[3], atoll(argv[4]), atoll(argv[5]));
     if (!strcmp(m, "unit")) {
         unit_lifecycle();
