@@ -18,6 +18,8 @@
 # and partition table. ENTER and BACK are on the carrier's PCA9535; BOOT is
 # the XIAO's GPIO0. Pins: board_seeed_xiao_amoled.c.
 CONFIG_IDF_TARGET="esp32s3"
+CONFIG_MUSE_DEVICE_MODEL_ID="muse-gadget-seeed-xiao-amoled-216"
+CONFIG_MUSE_DEVICE_MODEL_NAME="Seeed XIAO AMOLED 2.16"
 CONFIG_MUSE_BOARD_SEEED_XIAO_AMOLED_216=y
 CONFIG_HOMEHUB_BUTTON_GPIO=0
 CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
