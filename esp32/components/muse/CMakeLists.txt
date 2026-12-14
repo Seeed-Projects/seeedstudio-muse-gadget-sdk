@@ -73,12 +73,12 @@ if(CONFIG_MUSE_ENABLED)
         if(CONFIG_MUSE_AVATAR_WHITE_MATTE)
             list(APPEND srcs "muse_avatar_matte.c")
         endif()
-        if(CONFIG_MUSE_PIXEL_AVATAR)
-            list(APPEND srcs "muse_pixel_art.c")
-        endif()
         if(CONFIG_MUSE_UI_THEME)
             list(APPEND srcs "muse_avatar_background.c" "muse_avatar_theme.c")
         endif()
+    endif()
+    if(CONFIG_MUSE_PIXEL_AVATAR)
+        list(APPEND srcs "muse_pixel_art.c")
     endif()
     if(CONFIG_MUSE_MOTION_GESTURES)
         list(APPEND srcs "muse_motion.c" "muse_motion_core.c" "boards/qmi8658_motion.c")
@@ -438,6 +438,8 @@ if(CONFIG_MUSE_UI_FREEINK)
     # FreeInk's board profile, for the panel and its pins. PUBLIC: FreeInk's
     # headers read it too, in every file that includes them.
     idf_component_get_property(freeink_lib freeink-sdk COMPONENT_LIB)
+    # FreeInk's SPI.h with the two accessors its Sticky driver needs
+    # (eink/freeink_idf_shim/SPI.h), ahead of its own copy. ESP-IDF builds only.
     if(COMMAND idf_build_get_property)
         target_include_directories(${freeink_lib} BEFORE PUBLIC "${COMPONENT_DIR}/eink/freeink_idf_shim")
     endif()
@@ -450,6 +452,13 @@ if(CONFIG_MUSE_UI_FREEINK)
     set_source_files_properties("fonts/muse_font_cjk_16.c" PROPERTIES
         COMPILE_OPTIONS "-I${COMPONENT_DIR}/eink/lvgl_font")
 elseif(CONFIG_MUSE_ENABLED)
+    # The UI's LVGL must be the lvgl/lvgl component, the one the fixes below
+    # reach: LVGL in a component of another name stops the build
+    # (cmake/lvgl_component.cmake).
+    include("${COMPONENT_DIR}/../../cmake/lvgl_component.cmake")
+    if(NOT CMAKE_SCRIPT_MODE_FILE AND COMMAND idf_build_get_property)
+        muse_lvgl_check_component()
+    endif()
     # LVGL spins forever on a failed assert unless LV_ASSERT_HANDLER is set,
     # which its Kconfig can't do. Abort, so the panic handler prints a backtrace
     # and reboots. PUBLIC reaches LVGL and every file that includes lvgl.h.
@@ -469,6 +478,8 @@ elseif(CONFIG_MUSE_ENABLED)
     # builds these components through cmake/project.cmake
     # (docs/product-integration.md) is fixed too.
     include("${COMPONENT_DIR}/../../cmake/lvgl_transform_fix.cmake")
+    # And sizes a draw buffer in 32 bits (cmake/lvgl_draw_buf_fix.cmake).
+    include("${COMPONENT_DIR}/../../cmake/lvgl_draw_buf_fix.cmake")
     # esp_lvgl_adapter 0.6.4's ESP32-P4 PPA bridge includes LVGL's public
     # headers from src/, which LVGL 9.6 deprecates with a #warning: keep that
     # a warning in the adapter, not an error. Here rather than in the
