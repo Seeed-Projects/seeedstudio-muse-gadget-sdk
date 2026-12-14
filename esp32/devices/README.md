@@ -44,7 +44,7 @@ session to Muse. The rest depends on the hardware.
 | **Seeed reTerminal E1001** | ESP32-S3 | 7.5" 800×480 black and white e-paper | 32 MB / 8 MB | [Seeed wiki](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/) | [Seeed Studio](https://www.seeedstudio.com/reTerminal-E1001-p-6534.html) |
 | **Seeed reTerminal E1002** | ESP32-S3 | 7.3" 800×480 six-colour e-paper (E Ink Spectra 6) | 32 MB / 8 MB | [Seeed wiki](https://wiki.seeedstudio.com/reterminal_e10xx_with_esphome/) | [Seeed Studio](https://www.seeedstudio.com/reTerminal-E1002-p-6533.html) |
 | **Seeed reTerminal E1003** | ESP32-S3 | 10.3" 1872×1404 e-paper (IT8951), black and white or 16 gray levels | 32 MB / 8 MB | [Seeed wiki](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1003/) | — |
-| **Seeed reTerminal Sticky (experimental)** | ESP32-S3 | 3.97" SSD1677 e-paper (native 800×480; portrait 480×800, four gray levels for images/UI) | 32 MB / 8 MB | [Seeed hardware overview](https://www.seeedstudio.com/sticky/docs/en/device-guide/hardware-overview/) | [Seeed Studio](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html) |
+| **Seeed reTerminal Sticky (experimental)** | ESP32-S3 | 3.97" SSD1677 or SSD2677 e-paper (native 800×480; portrait 480×800, four gray levels for images/UI) | 32 MB / 8 MB | [Seeed hardware overview](https://www.seeedstudio.com/sticky/docs/en/device-guide/hardware-overview/) | [Seeed Studio](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html) |
 | **Home Assistant Voice Preview Edition** | ESP32-S3 | None (12-LED ring) | 16 MB / 8 MB | [ESPHome repo](https://github.com/esphome/home-assistant-voice-pe) | [Home Assistant](https://www.home-assistant.io/voice-pe/) |
 | **Seeed reSpeaker Lite with XIAO ESP32-S3 (experimental)** | ESP32-S3 | None (single RGB LED) | 8 MB / 8 MB | [Seeed wiki](https://wiki.seeedstudio.com/xiao_respeaker/) | — |
 | **Seeed reSpeaker XVF3800 with XIAO ESP32-S3 (experimental)** | ESP32-S3 | 12-LED ring (vendor, over I2C) | 8 MB / 8 MB | [Setup](seeed-respeaker-xvf3800.md), [Seeed wiki](https://wiki.seeedstudio.com/respeaker_xvf3800_xiao_getting_started/) | — |
@@ -99,7 +99,7 @@ session to Muse. The rest depends on the hardware.
 | **Waveshare ESP32-S3-Touch-LCD-1.9** | ESP32-S3 | 1.9" 170×320 LCD, touch | 16 MB / 8 MB | [Waveshare wiki](https://docs.waveshare.com/ESP32-S3-LCD-1.9/Resources-And-Documents), [GitHub](https://github.com/waveshareteam/ESP32-S3-LCD-1.9) | [Waveshare](https://www.waveshare.com/esp32-s3-lcd-1.9.htm) |
 | **Waveshare ESP32-S3-Touch-LCD-3.5** | ESP32-S3 | 3.5" 320×480 LCD (ST7796), touch | 16 MB / 8 MB | [Waveshare wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.5), [xiaozhi-esp32 board](https://github.com/78/xiaozhi-esp32/tree/main/main/boards/waveshare/esp32-s3-touch-lcd-3.5) | [Waveshare](https://www.waveshare.com/esp32-s3-touch-lcd-3.5.htm) |
 | **DFRobot UNIHIKER K10** | ESP32-S3 | 2.8" 240×320 LCD (ILI9341), no touch | 16 MB / 8 MB | [K10 setup](dfrobot-unihiker-k10.md) | [DFRobot](https://www.dfrobot.com/product-2904.html), [distributors](https://www.unihiker.com/distributors) |
-| **WeatherXM WG1200** | ESP32-S3 | 4.0" 480×480 RGB LCD (ST7701S), touch | 16 MB / 8 MB | [WG1200 setup](wxm-wg1200.md) | [WeatherXM](https://weatherxm.com/stations/) |
+| **WeatherXM WG1200** | ESP32-S3 | 4.0" 480×480 RGB LCD (ST7701S), touch | 16 MB / 8 MB | [WG1200 setup](wxm-wg1200.md) | — |
 | **OpenGND S1** | ESP32-S3 | 2.8" 320×240 IPS LCD (NV3031A), touch, battery | 16 MB / 8 MB | [GitHub](https://github.com/OpenGND/s1-firmware); [port details](#opengnd-s1) | [OpenGND](https://opengnd.com/s1) |
 | **Waveshare ESP32-S3-RLCD-4.2** | ESP32-S3 | 4.2" 400×300 reflective LCD (ST7305), no touch | 16 MB / 8 MB | [Waveshare docs](https://docs.waveshare.com/ESP32-S3-RLCD-4.2), [GitHub](https://github.com/waveshareteam/ESP32-S3-RLCD-4.2) | — |
 | **LilyGO T-Embed CC1101** | ESP32-S3 | 1.9" 320×170 IPS LCD (ST7789), rotary encoder, no touch | 16 MB / 8 MB octal | [LilyGO GitHub](https://github.com/Xinyuan-LilyGO/T-Embed-CC1101) | — |
@@ -196,9 +196,9 @@ a USB power-up then stays dark until a key, an unplug or the 2 h limit.
 | Air sensors | — | — | — | — | — | — | — | D1S, D1Pro | — | Temperature, humidity | Temperature, humidity | Temperature, humidity | — | Temperature, humidity | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | BMP390 + SX1262 LoRa (WS1001/WS1300) | — | — | — | — |
 | Video from a phone (`MUSE_VIDEO=1`) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✅ | Built, not run | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | Built, not run | Not built | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Touch | — | — | — | — | — | — | — | — | — | — | — | — | — | GT911 (checked on one unit) | — | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | Unverified | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | — | — | ✅ | ✅ | ✅ | ✅ | CST820 | CST820B | CST9220 | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | ✅ | ✅ | ✅ | — | ✅ | CST816S (unverified) | — | — | ✅ | — | ✅ | — | ✅ | CST816S | ✅ | — | ✅ | — | ✅ | CST226SE | GT911 | — | — |
-| Battery status | — | — | — | — | — | — | — | — | — | — | Voltage, estimated percent (unverified) | Voltage, estimated percent | Voltage, estimated percent (unverified) | BQ27220 %/mV and charging checked | — | — | — | ✅ | ✅ | ✅ | Voltage, estimated percent (unverified) | Voltage only (unverified) | Unverified | ✅ | Unverified | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Voltage only | — | — | — | ✅ | Unverified | — | Voltage and percent | Voltage and percent | Voltage and percent | ✅ | ✅ | ✅ | ✅ | Voltage only | — | — | Percent only | — | Voltage only (unverified) | Voltage only | No charging state | Unverified | BQ27220 %/mV and charging (unverified) | — | Unverified | ✅ | ✅ | — | — | Unverified | BQ27220 percent, mV, charging | ✅ | — | Voltage and charging (SY6970) | — | — | Voltage, estimated percent, charging | — | — | — |
-| Over-the-air updates | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | On (checked on one unit) | Off | Off | Off | On | On | On | On | On | On | On | On | On | On | On | On | On | On | On | Off | Off | On | On | On | Off | On | On | On | On | On (unverified) | On | On | On | Off | On | On | On | On | On | Off | On | On (unverified) | On | On | On | On | On | On (unverified) | On | On (unverified) | On | On | On | Off | Off (dual-boot `ota_1`) | On (unverified) | Off | On (unverified) | On (unverified) |
-| Buttons | BOOT | BOOT | BOOT | BOOT | BOOT | BOOT | BtnA | Top | BOOT | BOOT (talk/setup), PWR (tap: next page, hold: turn the screen) | Green | Green | Green | AI (talk/setup); Up/Down wake | Centre (talk), dial | XIAO BOOT (talk/setup) | XIAO BOOT (talk/setup), hardware mute | PWR (talk), BOOT | BOOT (talk), PWR | Hold face (talk), BOOT | Hold face (talk), BOOT, PWR | BOOT | BOOT (talk), hold face (talk) | BOOT, PWR (talk), KEY (talk) on top | BOOT (talk), PWR | Two | BOOT (talk), PWR | BOOT (talk), PWR | BOOT (talk), PWR | Wheel (hold to talk, click to sleep/wake, turn to review) | Front (talk), side (menu), PWR | Front (talk), side (menu), PWR | GO/Space (talk), Esc/Enter/arrows (menu) | Front (talk/pairing) | BOOT/CONFIG (talk) | Blue top-right (talk), yellow top-left (speaker), red bottom-left (power); yellow talks and blue is the speaker with live calls and on the BLE gadget builds | Top-right (talk), top-left (speaker), power; swapped with live calls and on the BLE gadget builds | USR1 (talk/setup), USR2 (screen) | ENTER (talk), BACK (menu), XIAO BOOT | ENTER (talk), BACK (menu), XIAO BOOT | ENTER (talk), BACK (menu), XIAO BOOT | PWR (talk), RST | PWR (talk), RST | PWR (talk), RST | Touch BtnB (talk), PWR | BOOT (talk) | BOOT | BOOT or on-screen mic (talk) | BOOT (talk), Vol+/Vol- (menu) | BOOT (flash only) | Screen only | BOOT (talk), PWR | OK (talk), UP/DOWN (menu) | Touch; bottom power button | Front pad (talk), recessed BOOT (recovery) | K0 (talk), K1 (menu) | M (talk), R (menu), L (speaker), Q (power) | BOOT (talk), PWR | BOOT (talk), VOL- and VOL+ (menu) | BOOT (talk) | BOOT (talk/pairing) | Screen mic (talk); BOOT inside the case | BOOT (talk), PWR (hardware) | BOOT (talk) | A (talk), B (menu), BOOT (wake from power off) | BOOT (confirm/wake) | BOOT | Top (sleep/BLE/5s reset/10s WeatherXM), BOOT | Knob (talk), dial (volume), Settings, Return | U/B, WAKE | BOOT (talk), PWR (hardware) | Knob (talk), side, dial (menu) |
+| Battery status | — | — | — | — | — | — | — | — | — | — | Voltage, estimated percent (unverified) | Voltage, estimated percent | Voltage, estimated percent (unverified) | BQ27220 %/mV and charging checked | — | — | — | ✅ | ✅ | ✅ | Voltage, estimated percent (unverified) | Voltage only (unverified) | Unverified | ✅ | Unverified | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Voltage only | — | — | — | ✅ | Unverified | — | Voltage and percent (unverified) | Voltage and percent (unverified) | Voltage and percent (unverified) | ✅ | ✅ | ✅ | ✅ | Voltage only | — | — | Percent only | — | Voltage only (unverified) | Voltage only | No charging state | Unverified | BQ27220 %/mV and charging (unverified) | — | Unverified | ✅ | ✅ | — | — | Unverified | BQ27220 percent, mV, charging | ✅ | — | Voltage and charging (SY6970) | — | — | Voltage, estimated percent, charging | — | — | — |
+| Over-the-air updates | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | Off | On (checked on one unit) | Off | Off | Off | On | On | On | On | On | On | On | On | On | On | On | On | On | On | On | Off | Off | On | On | On | Off | On (unverified) | On (unverified) | On (unverified) | On | On (unverified) | On | On | On | Off | On | On | On | On | On | Off | On | On (unverified) | On | On | On | On | On | On (unverified) | On | On (unverified) | On | On | On | Off | Off (dual-boot `ota_1`) | On (unverified) | Off | On (unverified) | On (unverified) |
+| Buttons | BOOT | BOOT | BOOT | BOOT | BOOT | BOOT | BtnA | Top | BOOT | BOOT (talk/setup), PWR (tap: next page, hold: turn the screen) | Green | Green | Green | AI (talk/setup); Up/Down wake | Centre (talk), dial | XIAO BOOT (talk/setup) | XIAO BOOT (talk/setup), hardware mute | PWR (talk), BOOT | BOOT (talk), PWR | Hold face (talk), BOOT | Hold face (talk), BOOT, PWR | BOOT | BOOT (talk), hold face (talk) | BOOT, PWR (talk), KEY (talk) on top | BOOT (talk), PWR | Two | BOOT (talk), PWR | BOOT (talk), PWR | BOOT (talk), PWR | Wheel (hold to talk, click to sleep/wake, turn to review) | Front (talk), side (menu), PWR | Front (talk), side (menu), PWR | GO/Space (talk), Esc/Enter/arrows (menu) | Front (talk/pairing) | BOOT/CONFIG (talk) | Blue top-right (talk), yellow top-left (speaker), red bottom-left (power); yellow talks and blue is the speaker with live calls and on the BLE gadget builds | Top-right (talk), top-left (speaker), power; swapped with live calls and on the BLE gadget builds | USR1 (talk/setup), USR2 (screen) | ENTER (talk), BACK (sleep; hold: power off), XIAO BOOT | ENTER (talk), BACK (sleep; hold: power off), XIAO BOOT | ENTER (talk), BACK (sleep; hold: power off), XIAO BOOT | PWR (talk), RST | PWR (talk), RST | PWR (talk), RST | Touch BtnB (talk), PWR | BOOT (talk) | BOOT | BOOT or on-screen mic (talk) | BOOT (talk), Vol+/Vol- (menu) | BOOT (flash only) | Screen only | BOOT (talk), PWR | OK (talk), UP/DOWN (menu) | Touch; bottom power button | Front pad (talk), recessed BOOT (recovery) | K0 (talk), K1 (menu) | M (talk), R (menu), L (speaker), Q (power) | BOOT (talk), PWR | BOOT (talk), VOL- and VOL+ (menu) | BOOT (talk) | BOOT (talk/pairing) | Screen mic (talk); BOOT inside the case | BOOT (talk), PWR (hardware) | BOOT (talk) | A (talk), B (menu), BOOT (wake from power off) | BOOT (confirm/wake) | BOOT | Top (sleep/BLE/5s reset/10s WeatherXM), BOOT | Knob (talk), dial (volume), Settings, Return | U/B, WAKE | BOOT (talk), PWR (hardware) | Knob (talk), side, dial (menu) |
 
 *ESP-VoCat v1.2 entries describe the experimental firmware profile. See the [validation notes](echoear-setup.md#vocat-v12-validation).
 
@@ -400,7 +400,8 @@ current. The numeric current value and measurement conditions will be
 recorded when supplied.
 Back up factory firmware and any device-specific data before flashing.
 
-The optional `reterminal-sticky-link` profile uses the same SSD1677 and SHT40
+The optional `reterminal-sticky-link` profile uses the same panel (an SSD1677,
+or an SSD2677 on newer units, told apart at boot) and SHT40
 for a Link-only status screen with four-level grayscale images. It has no Muse
 settings, touch, microphone, battery gauge or SD mounting. Its separate build
 directory and overlay must not be reused for the full UI. On one unit, the
@@ -555,6 +556,14 @@ and its [M5PM1 1.0.6 driver](https://github.com/m5stack/M5PM1/tree/1.0.6)
 are the references. It enumerates as the chip's own USB serial port, so
 flashing needs nothing special: `tools/muse/board.sh flash stopwatch`.
 
+Bench builds also accept `>ui=settings` and `>ui=face` for touch-tile
+screenshots (`a/s` only navigate non-touch menus). `>face=boot`, `idle`,
+`listening`, `thinking`, `speaking`, `error` or `off` selects the face state;
+`>speaker=0` / `>speaker=1` exercises both speaker indications. For privacy-safe
+unpaired captures, `>ui.demo=1` shows `MuseGadget-DEMO` instead of the hardware
+name; `>ui.demo=0` restores it. This changes only the screen, not BLE identity,
+pairing, Wi-Fi or tokens.
+
 The Seeed XIAO ESP32-S3 1.47 Touch Display has a 172×320 JD9853A LCD, AXS5106L
 touch and a PDM mic. **USR1 is push-to-talk and pairing confirmation, USR2
 sleeps and wakes the screen.** It has a microphone and no speaker, so replies
@@ -567,7 +576,7 @@ several CO5300 AMOLED modules on the same FPC, all driven by one board file:
 `xiao-amoled-205` is for the 2.05" 368×448 module and `xiao-amoled-175` for
 the 1.75" 466×466 round one, both with CST820 touch, and `xiao-amoled-216`
 for the 2.16" 480×480 square one with CST9220 touch. **ENTER is push-to-talk and pairing
-confirmation, BACK opens the menu**; both are on the carrier's PCA9535, whose
+confirmation, BACK sleeps the screen (held, powers off)**; both are on the carrier's PCA9535, whose
 interrupt wakes the chip from light sleep while the screen is off on battery
 (the panel's VCI and VBAT rails are off then). An ES8311 drives the NS4150B
 amp and an ES7243E records the mic. The battery is read through a divider the
@@ -584,14 +593,6 @@ as it is. A stray line along the
 left or right edge means a module's offset differs. It enumerates as the chip's own USB serial port:
 `tools/muse/board.sh flash xiao-amoled-205` (or `xiao-amoled-175`,
 `xiao-amoled-216`).
-
-Bench builds also accept `>ui=settings` and `>ui=face` for touch-tile
-screenshots (`a/s` only navigate non-touch menus). `>face=boot`, `idle`,
-`listening`, `thinking`, `speaking`, `error` or `off` selects the face state;
-`>speaker=0` / `>speaker=1` exercises both speaker indications. For privacy-safe
-unpaired captures, `>ui.demo=1` shows `MuseGadget-DEMO` instead of the hardware
-name; `>ui.demo=0` restores it. This changes only the screen, not BLE identity,
-pairing, Wi-Fi or tokens.
 
 The M5Stack CoreS3 runs on Espressif's
 [BSP](https://github.com/espressif/esp-bsp/tree/master/bsp/m5stack_core_s3),
@@ -1482,8 +1483,8 @@ To go back, write that unit's backup with
 
 ## WeatherXM WG1200
 
-The indoor console of the [WeatherXM D1 Wi-Fi weather station](https://weatherxm.com/stations/):
-an OEM variant of the Seeed SenseCAP Indicator with 16 MB flash (partition
+The indoor console of the WeatherXM D1 Wi-Fi weather station,
+an ESP32-S3 desktop unit with 16 MB flash (partition
 table at `0xC000`), 8 MB octal PSRAM, a 4.0" 480×480 ST7701S RGB565 touch
 display (FT6336U), no RP2040, an onboard Bosch BMP390 barometer (`0x77`), a
 Semtech SX1262 sub-GHz LoRa radio receiving outdoor `WS1001`/`WS1300` weather
@@ -1494,8 +1495,10 @@ requests a `480×480` forecast card scored against live station readings.
 Muse installs into `ota_1` (`0x820000`) with NVS isolated in `muse_nvs`
 (`0xF21000`), leaving stock WeatherXM firmware (`factory` and `ota_0`), station
 certificates and encrypted NVS untouched. Retail WG1200 bootloaders enforce
-RSA-3072 Secure Boot V2 and boot only WeatherXM-signed images. WeatherXM
-distributes its own signed firmware. When flashing from source,
+RSA-3072 Secure Boot V2 and boot only WeatherXM-signed images, not the build's
+development-signed `muse-gadget.bin`: use an unfused development unit or one
+fused with your own key.
+WeatherXM distributes its own signed firmware. When flashing from source,
 `tools/muse/board.sh flash wg1200` delegates to
 `tools/wg1200_dualboot.sh install` rather than overwriting `0x0` or `factory`.
 See [WG1200 setup](wxm-wg1200.md) for the pin map, dual-boot commands, signing
