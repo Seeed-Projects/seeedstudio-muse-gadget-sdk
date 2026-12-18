@@ -34,13 +34,14 @@
  * case, and that every letter is one its fonts have. A language adds its
  * tables, the Montserrat sizes its letters need and a Kconfig choice. The
  * touch boards' settings pages (muse_settings_ui.c) are translated in
- * Brazilian Portuguese only; their text goes through muse_lang_menu.
+ * Brazilian Portuguese and Japanese only; their text goes through
+ * muse_lang_menu.
  */
 typedef struct {
     const char *en, *text;
 } muse_lang_entry_t;
 
-#if CONFIG_MUSE_UI_LANG_VI || CONFIG_MUSE_UI_LANG_PT_BR
+#if CONFIG_MUSE_UI_LANG_VI || CONFIG_MUSE_UI_LANG_PT_BR || CONFIG_MUSE_UI_LANG_JA
 #if CONFIG_MUSE_UI_LANG_VI
 /* Short names, in sentence case like the English: they head the
  * screen. A turn's listening, thinking and speaking show no name.
@@ -522,6 +523,299 @@ static const muse_lang_entry_t MENU[] = {
     { LV_SYMBOL_POWER "  Power off", LV_SYMBOL_POWER "  Desligar" },
     { "Restart", "Reiniciar" },
 };
+#elif CONFIG_MUSE_UI_LANG_JA
+/* Short names heading the screen. Japanese has no case, so STATUS and
+ * MESSAGES keep the English's register only in wording; the glyphs come
+ * from the CJK caption font (CONFIG_MUSE_CJK_FONT, selected by the
+ * language) through muse_lang_label_font. */
+static const muse_lang_entry_t STATUS[] = {
+    { "Waking up", "起動中" },
+    { "READY", "準備OK" },
+    { "Ready", "準備OK" },
+    { "Error", "エラー" },
+    { "Goodbye", "さようなら" },
+    { "Wi-Fi off", "Wi-Fiオフ" },
+    { "Set up Wi-Fi", "Wi-Fiを設定" },
+    { "No Wi-Fi", "Wi-Fiなし" },
+    { "Reconnecting", "再接続中" },
+    { "Connecting", "接続中" },
+    { "Can't reach Muse", "Museに接続不可" },
+    { "USB power", "USB給電" },
+    { "Charging %d%%", "充電中 %d%%" },
+    { "Battery %d%%", "バッテリー %d%%" },
+};
+
+static const muse_lang_entry_t MESSAGES[] = {
+    { "Waking up...", "起動中..." },
+    { "LISTENING...", "聞き取り中..." },
+    { "Recording...", "録音中..." },
+    { "LISTENING %.1fs", "聞き取り中 %.1f秒" },
+    { "Recording %.1fs", "録音中 %.1f秒" },
+    { "Sending voice note", "音声メモを送信中" },
+    { "Note sent, waiting for Muse", "送信済み、Museの返答待ち" },
+    { "Hold to talk", "長押しで話す" },
+    { "Record a longer note", "もう少し長く録音して" },
+    { "Microphone error, try again", "マイクエラー、もう一度" },
+    { "SET UP MUSE FIRST", "先にMuseを設定して" },
+    { "Set up Muse first", "先にMuseを設定して" },
+    { "Not now", "今はしない" },
+    { "No Wi-Fi", "Wi-Fiなし" },
+    { "Audio didn't start", "音声を開始できなかった" },
+    { "Muse has an answer", "Museから返答あり" },
+    { "No reply yet", "まだ返答なし" },
+    { "One moment...", "少々お待ちを..." },
+    { "Input lost, press again", "入力が途切れた、もう一度押して" },
+    { "Mic buffer full, release and retry", "マイク満杯、離して再試行" },
+    { "Reply missed, hold to try again", "返答を受け損ねた、長押しで再試行" },
+    { "Couldn't save the note", "音声メモを保存できなかった" },
+    { "Saved, will try again", "保存済み、再試行します" },
+    { "Saved, sends when online", "保存済み、オンラインで送信" },
+    { "Sending saved note", "保存済みメモを送信中" },
+    { "Saved note sent", "保存済みメモ送信済み" },
+    { "COULDN'T SEND A SAVED NOTE", "保存済みメモを送信できなかった" },
+    { "Saved note: will try again", "保存済みメモ: 再試行します" },
+    { "Notes still waiting to send", "送信待ちのメモあり" },
+    { "MAY HAVE SENT - SEE MUSE APP", "送信済みかも - アプリで確認" },
+    { "CAN'T REACH MUSE", "Museに接続できない" },
+    { "Can't reach Muse", "Museに接続できない" },
+    { "MUSE NOT SET UP", "Muse未設定" },
+    { "LOST CONNECTION TO MUSE", "Museとの接続が切れた" },
+    { "NO REPLY FROM MUSE", "Museから返答なし" },
+    { "DIDN'T CATCH THAT", "聞き取れなかった" },
+    { "Didn't catch that", "聞き取れなかった" },
+    { "MUSE STOPPED LISTENING", "Museが聞き取りを終了" },
+    { "MUSE COULDN'T LISTEN", "Museが聞き取れなかった" },
+    { "MUSE DIDN'T TAKE IT", "Museが受け取らなかった" },
+    { "INTERRUPTED", "中断された" },
+    { "CANCELLED", "キャンセル済み" },
+    { "SETTINGS CHANGED", "設定を変更した" },
+    { "REPLY TOO LONG", "返答が長すぎる" },
+    { "REPLY TOO LONG: SEE MUSE APP", "返答が長い: アプリで見て" },
+    { "REPLY BUFFER LIMIT - TRY AGAIN", "返答バッファ上限 - 再試行" },
+    { "MUSE REPLY ACCESS DENIED (403)", "Muse返答アクセス拒否 (403)" },
+    { "MUSE REPLY AUTH REQUIRED (401)", "Muse返答に認証が必要 (401)" },
+    { "CAN'T SUBSCRIBE TO MUSE", "Museを購読できない" },
+    { "CAN'T KEEP UP", "処理が追いつかない" },
+    { "OUT OF MEMORY", "メモリ不足" },
+    { "Connecting to Muse...", "Museに接続中..." },
+    { "Hanging up...", "通話を終了中..." },
+    { "Hold yellow to talk", "黄ボタンを長押しで話す" },
+    { "In a call, press to hang up", "通話中、押して終了" },
+    { "Speaker on", "スピーカーオン" },
+    { "Speaker off", "スピーカーオフ" },
+    { "Hold to mute", "長押しでミュート" },
+    { "Hold to unmute", "長押しでミュート解除" },
+    { "Hold to power off", "長押しで電源オフ" },
+    { "Goodbye!", "さようなら！" },
+    { "Couldn't power off", "電源を切れなかった" },
+    { "Phone setup on", "スマホ設定オン" },
+    { "Phone setup: %s", "スマホ設定: %s" },
+    { "Phone setup off", "スマホ設定オフ" },
+    { "Resetting...", "リセット中..." },
+    { "RESTARTING...", "再起動中..." },
+};
+
+/* The button menu, the pairing card, the latest reply page and the
+ * touch settings pages, in Montserrat with the Japanese subset fonts
+ * (fonts/muse_font_ja_<px>.c) as its fallback. */
+static const muse_lang_entry_t MENU[] = {
+    { "Volume", "音量" },
+    { "Speaker", "スピーカー" },
+    { "Brightness", "明るさ" },
+    { "Mic gain", "マイクゲイン" },
+    { "Auto-sleep", "自動スリープ" },
+    { "Text size", "文字サイズ" },
+    { "Phone setup", "スマホ設定" },
+    { "Status", "状態" },
+    { "Battery", "バッテリー" },
+    { "Reset pairing", "ペアリング解除" },
+    { "Screen off", "画面オフ" },
+    { "Power off", "電源オフ" },
+    { "Close menu", "メニューを閉じる" },
+    { "Change", "変更" },
+    { "Toggle", "切替" },
+    { "Open", "開く" },
+    { "Select", "選択" },
+    { "Close", "閉じる" },
+    { "Back", "戻る" },
+    { "Reset", "リセット" },
+    { "Cancel", "キャンセル" },
+    { "Esc Back", "Esc 戻る" },
+    { "Esc Cancel", "Esc キャンセル" },
+    { LV_SYMBOL_DOWN " Down", LV_SYMBOL_DOWN " 下へ" },
+    { "Down " LV_SYMBOL_RIGHT, "下へ " LV_SYMBOL_RIGHT },
+    { "On", "オン" },
+    { "Off", "オフ" },
+    { "Not set", "未設定" },
+    { "Joining", "接続中" },
+    { "Failed", "失敗" },
+    { "Not found", "見つからない" },
+    { "Never", "なし" },
+    { "30 s", "30秒" },
+    { "1 min", "1分" },
+    { "2 min", "2分" },
+    { "5 min", "5分" },
+    { "10 min", "10分" },
+    { "Small", "小" },
+    { "Medium", "中" },
+    { "Large", "大" },
+    { "Extra small", "極小" },
+    { "Extra large", "極大" },
+    { "Custom", "カスタム" },
+    { "MENU", "メニュー" },
+    { "MENU  ^v Move  <> Change", "メニュー  ^v 移動  <> 変更" },
+    { "Wi-Fi %s\nIP    %s\nLink  %s\nMuse  %s\nPhone %s\nPower %s\nVer   %s", "Wi-Fi %s\nIP    %s\n接続  %s\nMuse  %s\nスマホ %s\n電源  %s\nVer   %s" },
+    { "off", "オフ" },
+    { "offline", "オフライン" },
+    { "Connected", "接続済み" },
+    { "Starting", "起動中" },
+    { "Ready to pair", "ペアリング可能" },
+    { "App connected", "アプリ接続済み" },
+    { "Confirm pairing", "ペアリングを確認" },
+    { "Connecting", "接続中" },
+    { "Online", "オンライン" },
+    { "Offline", "オフライン" },
+    { "Error", "エラー" },
+    { "Not set up", "未設定" },
+    { "Saved", "保存済み" },
+    { "Can't connect", "接続できない" },
+    { "Unplug USB to\nmeasure how\nlong the\nbattery lasts.", "USBを外すと\nバッテリーの\n持ちを\n計測します。" },
+    { "%s %s\nBatt  %d>%d%%\nRate  %s\nFull  %s\nOff   %s\nSleep %s\nWakes %s\nBusy  %s", "%s %s\n電池  %d>%d%%\n消費  %s\n満充電 %s\n画面オフ %s\n睡眠  %s\n起動  %s\n稼働  %s" },
+    { "On batt", "電池駆動中" },
+    { "Last run", "前回" },
+    { "Turn Muse off?\n\nPress the %s button to turn it back on.", "Museの電源を切りますか？\n\n%sボタンを押すと再び入ります。" },
+    { "Forget Wi-Fi and the Muse app pairing, then restart?", "Wi-FiとMuseアプリのペアリングを忘れて再起動しますか？" },
+    { "Pairing code", "ペアリングコード" },
+    { "Enter on phone", "スマホで入力" },
+    { "Enter it on your phone", "スマホで入力してください" },
+    { "Press", "押す" },
+    { "Press button", "ボタンを押す" },
+    { "%s button", "%sボタン" },
+    { "Press the %s button", "%sボタンを押す" },
+    { "Muse app", "Museアプリ" },
+    { "Pair with Muse", "Museとペアリング" },
+    { "Confirm", "確認" },
+    { "Tap Confirm to pair", "「確認」をタップしてペアリング" },
+    { "LATEST REPLY", "最新の返答" },
+    { "No reply yet", "まだ返答なし" },
+    { "New reply", "新しい返答" },
+    { "Latest reply unavailable", "最新の返答を表示できない" },
+    { "Settings", "設定" },
+    { "Run apps", "アプリを実行" },
+    { "Apps", "アプリ" },
+    { "Muse", "Muse" },
+    { "Bluetooth", "Bluetooth" },
+    { "Screen", "画面" },
+    { "Sound", "音" },
+    { "Sleep", "スリープ" },
+    { "Phone camera", "スマホのカメラ" },
+    { "Not nearby", "近くにない" },
+    { "Mic only", "マイクのみ" },
+    { "No audio", "音声なし" },
+    { "Muted", "ミュート中" },
+    { "Ready", "準備OK" },
+    { "No phone", "スマホなし" },
+    { "30 seconds", "30秒" },
+    { "1 minute", "1分" },
+    { "2 minutes", "2分" },
+    { "5 minutes", "5分" },
+    { "Show", "表示" },
+    { "Hide", "非表示" },
+    { "Password", "パスワード" },
+    { "Empty if it's open", "オープンなら空欄" },
+    { "Other network", "その他のネットワーク" },
+    { "Network name", "ネットワーク名" },
+    { "Saved networks", "保存済みネットワーク" },
+    { "Tap to forget", "タップで削除" },
+    { "Hidden", "非公開" },
+    { "saved", "保存済み" },
+    { "secured", "保護あり" },
+    { "open", "オープン" },
+    { "saved  ", "保存済み  " },
+    { "open  ", "オープン  " },
+    { "No networks found", "ネットワークが見つからない" },
+    { "WI-FI", "WI-FI" },
+    { LV_SYMBOL_REFRESH "  Scan for networks", LV_SYMBOL_REFRESH "  ネットワークを検索" },
+    { "Other network...", "その他のネットワーク..." },
+    { "MAC address", "MACアドレス" },
+    { "Muse remembers up to 8 networks and joins the strongest one in range. Tap a saved one twice to forget it.", "Museは最大8件のネットワークを覚え、範囲内で最も強いものに接続します。保存済みを2回タップすると削除します。" },
+    { "Wi-Fi is off", "Wi-Fiはオフです" },
+    { "No saved networks. Scan and pick one.", "保存済みネットワークなし。検索して選んでください。" },
+    { "Joining %s\n%s", "%sに接続中\n%s" },
+    { "Connected to %s\n%s", "%sに接続済み\n%s" },
+    { "Connected to %s\n%s  -  %d dBm", "%sに接続済み\n%s  -  %d dBm" },
+    { "No saved network nearby\nLooking again within a minute", "近くに保存済みネットワークなし\n1分以内に再検索します" },
+    { "Couldn't join %s\n%s", "%sに接続できなかった\n%s" },
+    { "Scanning...", "検索中..." },
+    { "PROXY", "プロキシ" },
+    { "Configure Proxy", "プロキシを設定" },
+    { "Port", "ポート" },
+    { "Username", "ユーザー名" },
+    { "Save", "保存" },
+    { "Proxy server", "プロキシサーバー" },
+    { "Host name or IP", "ホスト名またはIP" },
+    { "Proxy port", "プロキシポート" },
+    { "Proxy username", "プロキシのユーザー名" },
+    { "Proxy password", "プロキシのパスワード" },
+    { "Invalid; select mode", "無効です。モードを選んでください" },
+    { "Check server, port and authentication", "サーバー、ポート、認証を確認してください" },
+    { "Saving...", "保存中..." },
+    { "Save failed; try again", "保存失敗。もう一度どうぞ" },
+    { "Busy or network forgotten; try again", "処理中かネットワーク削除済み。再試行してください" },
+    { "Cloud connections use this network's proxy. Local traffic stays direct.", "クラウド接続はこのネットワークのプロキシを使います。ローカル通信は直接接続です。" },
+    { "SDK token", "SDKトークン" },
+    { "Empty keeps the current one; a new one restarts", "空欄なら現在のまま。新規入力で再起動します" },
+    { "Muse server", "Museサーバー" },
+    { "Empty for the default", "空欄ならデフォルト" },
+    { "VM ID", "VM ID" },
+    { "Optional", "任意" },
+    { "Device token", "デバイストークン" },
+    { "Empty keeps the current one", "空欄なら現在のまま" },
+    { "Resetting...", "リセット中..." },
+    { "Tap again to reset", "もう一度タップでリセット" },
+    { "MUSE", "MUSE" },
+    { "Server", "サーバー" },
+    { "Test connection", "接続テスト" },
+    { "not paired", "未ペアリング" },
+    { "paired", "ペアリング済み" },
+    { "paired with another SDK token, pair again to use this one", "別のSDKトークンとペアリング済み。これを使うには再ペアリングしてください" },
+    { "Muse app: %s\n%s", "Museアプリ: %s\n%s" },
+    { "Set here", "ここで設定済み" },
+    { "Set", "設定済み" },
+    { "Not a token", "トークンではありません" },
+    { "Not allowed", "許可されていません" },
+    { "Not saved", "未保存" },
+    { "Forget paired phones", "ペアリング済みスマホを削除" },
+    { "Visible as %s", "%sとして表示中" },
+    { "Phone connected\n%s", "スマホ接続済み\n%s" },
+    { "Paired", "ペアリング済み" },
+    { "Waiting for pairing", "ペアリング待ち" },
+    { "Voice notes", "音声メモ" },
+    { "Off: hold yellow to talk live, release to listen; blue ends the call. On: hold yellow to send a voice note. Applies to the next call.", "オフ：黄ボタンを長押しで通話、離して聞く。青ボタンで通話終了。オン：黄ボタンを長押しで音声メモを送信。次回の通話から適用されます。" },
+    { "Mic level", "マイクレベル" },
+    { "Talk at arm's length: the bar should reach green (-30 to -15 dBFS) without going orange.", "腕の長さほど離れて話してください。バーがオレンジにならず緑（-30〜-15 dBFS）に届くのが目安です。" },
+    { LV_SYMBOL_EYE_CLOSE "  Sleep now", LV_SYMBOL_EYE_CLOSE "  今すぐスリープ" },
+    { "Used", "使用量" },
+    { "A full charge", "満充電1回分" },
+    { "Chip asleep", "チップ睡眠" },
+    { "Wakes", "起動回数" },
+    { "CPU busy", "CPU稼働" },
+    { LV_SYMBOL_REFRESH "  Start over", LV_SYMBOL_REFRESH "  最初からやり直す" },
+    { "Measures from unplugging USB until it's plugged back in. The gauge moves in 1% steps, so give it a few hours. Chip asleep is time in light sleep; CPU busy is time a core was running a task.", "USBを外してから再びつなぐまでを計測します。ゲージは1%刻みなので、数時間かけてください。チップ睡眠はライトスリープの時間、CPU稼働はコアがタスクを実行していた時間です。" },
+    { "%d h %d min", "%d時間%d分" },
+    { "%d min", "%d分" },
+    { "No battery", "バッテリーなし" },
+    { "Unplug USB to start measuring.", "USBを外すと計測開始" },
+    { "On battery for %s", "電池駆動 %s" },
+    { "Last run: %s on battery", "前回：電池駆動 %s" },
+    { "None", "なし" },
+    { "lasts ~%d h", "約%d時間持ちます" },
+    { "measuring", "計測中" },
+    { "%d%% so far", "現在%d%%" },
+    { "Also kept awake by: %s", "起きている理由：%s" },
+    { LV_SYMBOL_POWER "  Power off", LV_SYMBOL_POWER "  電源オフ" },
+    { "Restart", "再起動" },
+};
 #endif /* language tables */
 
 static const char *lookup(const muse_lang_entry_t *t, size_t n, const char *en)
@@ -552,21 +846,29 @@ const char *muse_lang_menu(const char *en)
 /* LVGL's Montserrat has ASCII and its symbols; fonts/muse_font_vi_<px>.c has
  * Montserrat's Vietnamese letters at the same size and baseline, and
  * fonts/muse_font_pt_<px>.c its Portuguese ones (with 16 px for the touch
- * settings pages). */
+ * settings pages). Japanese's are Noto Sans JP subsets holding only the
+ * glyphs the tables above use (tools/muse/gen_ja_font.sh), at Montserrat's
+ * sizes and at 23 px for the panel type sets' title and label roles. */
 #if CONFIG_MUSE_UI_LANG_VI
 #define LANG_FONT(px) muse_font_vi_##px
+#elif CONFIG_MUSE_UI_LANG_JA
+#define LANG_FONT(px) muse_font_ja_##px
+#define LANG_FONT_16 1
 #else
 #define LANG_FONT(px) muse_font_pt_##px
 #define LANG_FONT_16 1
 #endif
-#if LV_FONT_MONTSERRAT_12
-LV_FONT_DECLARE(LANG_FONT(12))
+#if LV_FONT_MONTSERRAT_12 || CONFIG_MUSE_UI_LANG_JA
+LV_FONT_DECLARE(LANG_FONT(12))   /* Japanese's muse_lang_letters names every size */
 #endif
 LV_FONT_DECLARE(LANG_FONT(14))
 #if LANG_FONT_16 && LV_FONT_MONTSERRAT_16
 LV_FONT_DECLARE(LANG_FONT(16))
 #endif
 LV_FONT_DECLARE(LANG_FONT(20))
+#if CONFIG_MUSE_UI_LANG_JA
+LV_FONT_DECLARE(muse_font_ja_23)
+#endif
 LV_FONT_DECLARE(LANG_FONT(28))
 
 const lv_font_t *muse_lang_montserrat(const lv_font_t *font)
@@ -596,6 +898,34 @@ const lv_font_t *muse_lang_montserrat(const lv_font_t *font)
     }
     return font;
 }
+
+#if CONFIG_MUSE_UI_LANG_JA
+/* The Japanese subset at px (a panel type role's size), falling back to
+ * `fallback` for the symbols it hasn't got; other languages' type sets
+ * keep their symbols-only fallback. */
+const lv_font_t *muse_lang_letters(int px, const lv_font_t *fallback)
+{
+    static const struct {
+        int px;
+        const lv_font_t *letters;
+    } SIZES[] = {
+        { 12, &muse_font_ja_12 }, { 14, &muse_font_ja_14 },
+        { 16, &muse_font_ja_16 }, { 20, &muse_font_ja_20 },
+        { 23, &muse_font_ja_23 }, { 28, &muse_font_ja_28 },
+    };
+    static lv_font_t copies[sizeof(SIZES) / sizeof(SIZES[0])];
+    for (size_t i = 0; i < sizeof(SIZES) / sizeof(SIZES[0]); i++) {
+        if (px == SIZES[i].px) {
+            if (!copies[i].get_glyph_dsc) {
+                copies[i] = *SIZES[i].letters;
+            }
+            copies[i].fallback = fallback;
+            return &copies[i];
+        }
+    }
+    return fallback;
+}
+#endif
 #else
 const char *muse_lang_status(const char *en)
 {
@@ -618,6 +948,14 @@ const lv_font_t *muse_lang_montserrat(const lv_font_t *font)
     return font;
 }
 #endif
+#endif
+
+#if !CONFIG_MUSE_UI_LANG_JA && !CONFIG_MUSE_UI_FREEINK
+const lv_font_t *muse_lang_letters(int px, const lv_font_t *fallback)
+{
+    (void)px;
+    return fallback;
+}
 #endif
 
 #if !CONFIG_MUSE_UI_FREEINK
@@ -679,9 +1017,55 @@ static bool pt_letter(uint32_t c)
 }
 #endif
 
+#if CONFIG_MUSE_UI_LANG_JA
+/* True when every non-ASCII letter is one the Japanese subset fonts draw
+ * (the tables' glyphs, the degree sign and the ellipsis), so a settings
+ * label keeps it instead of folding to ASCII. A network name in kanji the
+ * subset hasn't got still folds. */
+static bool ja_showable(const char *text)
+{
+    bool japanese = false;
+    for (const unsigned char *p = (const unsigned char *)text; *p;) {
+        if (*p < 0x80) {
+            p++;
+            continue;
+        }
+        uint32_t cp;
+        int len;
+        if ((p[0] & 0xE0) == 0xC0) {
+            cp = p[0] & 0x1F;
+            len = 2;
+        } else if ((p[0] & 0xF0) == 0xE0) {
+            cp = p[0] & 0x0F;
+            len = 3;
+        } else if ((p[0] & 0xF8) == 0xF0) {
+            cp = p[0] & 0x07;
+            len = 4;
+        } else {
+            return false;
+        }
+        for (int i = 1; i < len; i++) {
+            if ((p[i] & 0xC0) != 0x80) {
+                return false;
+            }
+            cp = (cp << 6) | (p[i] & 0x3F);
+        }
+        lv_font_glyph_dsc_t g;
+        if (!lv_font_get_glyph_dsc(&muse_font_ja_16, &g, cp, 0) || g.is_placeholder) {
+            return false;
+        }
+        japanese = true;
+        p += len;
+    }
+    return japanese;
+}
+#endif
+
 bool muse_lang_showable(const char *text)
 {
-#if CONFIG_MUSE_UI_LANG_PT_BR
+#if CONFIG_MUSE_UI_LANG_JA
+    return ja_showable(text);
+#elif CONFIG_MUSE_UI_LANG_PT_BR
     bool accented = false;
     for (const unsigned char *p = (const unsigned char *)text; *p;) {
         if (*p < 0x80) {

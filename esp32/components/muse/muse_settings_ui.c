@@ -198,7 +198,13 @@ static void scale_geometry(void)
     title_fb = *type->title;
     label_fb = *type->label;
     value_fb = *type->value;
-    title_fb.fallback = label_fb.fallback = value_fb.fallback = sym;
+    /* Japanese's subset letters sit between the type roles and the symbols
+     * (23 px at the 412/466 panels' title and label size, 28 at the
+     * 368/480 ones', 20 at the value size); other languages get the
+     * symbols alone, as before. */
+    title_fb.fallback = label_fb.fallback =
+        muse_lang_letters(sh >= 440 || sh < 390 ? 28 : 23, sym);
+    value_fb.fallback = muse_lang_letters(20, sym);
     s_font_title = &title_fb;
     s_font_label = &label_fb;
     s_font_value = &value_fb;
@@ -344,9 +350,9 @@ static lv_obj_t *s_text_back;
 
 /* ---------- building blocks ---------- */
 
-/* Screen text in Brazilian Portuguese (muse_lang.c); the other languages
- * keep these pages in English. */
-#if CONFIG_MUSE_UI_LANG_PT_BR
+/* Screen text in Brazilian Portuguese or Japanese (muse_lang.c); the other
+ * languages keep these pages in English. */
+#if CONFIG_MUSE_UI_LANG_PT_BR || CONFIG_MUSE_UI_LANG_JA
 #define T(en) muse_lang_menu(en)
 #else
 #define T(en) (en)
@@ -364,8 +370,9 @@ static bool wide_layout(void)
 
 static const lv_font_t *settings_font(const lv_font_t *font)
 {
-#if CONFIG_MUSE_UI_LANG_PT_BR
-    /* unscii has no accented letters: Montserrat 16 with the Portuguese ones. */
+#if CONFIG_MUSE_UI_LANG_PT_BR || CONFIG_MUSE_UI_LANG_JA
+    /* unscii has no accented or Japanese letters: Montserrat 16 with the
+     * language's subset as its fallback. */
     if (font == &lv_font_unscii_16) {
         font = &lv_font_montserrat_16;
     }
@@ -385,9 +392,9 @@ static const lv_font_t *settings_font(const lv_font_t *font)
 /* A label's font with the screen language's letters, at the size given. */
 static const lv_font_t *lang_font(const lv_font_t *font)
 {
-#if CONFIG_MUSE_UI_LANG_PT_BR
+#if CONFIG_MUSE_UI_LANG_PT_BR || CONFIG_MUSE_UI_LANG_JA
     if (font == &lv_font_unscii_16) {
-        font = &lv_font_montserrat_16;   /* unscii has no accented letters */
+        font = &lv_font_montserrat_16;   /* unscii has neither language's letters */
     }
 #endif
     return muse_lang_montserrat(font);

@@ -629,7 +629,7 @@ menu "Muse"
             language you speak to it, and the serial console stays in
             English for the tools that read it. The button menu and the
             pairing card are translated; the touch boards' settings pages
-            are in Brazilian Portuguese only.
+            are in Brazilian Portuguese and Japanese only.
 
         config MUSE_UI_LANG_EN
             bool "English"
@@ -644,6 +644,16 @@ menu "Muse"
             help
                 Also translates the touch boards' settings pages and the
                 latest-reply page.
+
+        config MUSE_UI_LANG_JA
+            bool "Japanese"
+            select MUSE_CJK_FONT
+            help
+                Also translates the touch boards' settings pages and the
+                latest-reply page. The CJK caption font it selects (about
+                1.2 MB of flash) draws the status names and Muse's
+                Japanese replies; the menu and settings pages use subset
+                fonts holding only the glyphs their own text needs.
     endchoice
 
     choice MUSE_JC3248W535_MIC

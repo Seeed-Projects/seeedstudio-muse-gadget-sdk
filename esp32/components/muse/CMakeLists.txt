@@ -148,6 +148,12 @@ if(CONFIG_MUSE_ENABLED)
         list(APPEND srcs "fonts/muse_font_pt_12.c" "fonts/muse_font_pt_14.c" "fonts/muse_font_pt_16.c"
                          "fonts/muse_font_pt_20.c" "fonts/muse_font_pt_28.c")
     endif()
+    if(CONFIG_MUSE_UI_LANG_JA)
+        # Noto Sans JP subsets of the UI text's glyphs: menu, pairing card,
+        # settings pages (23 px for the panel type sets' title and label)
+        list(APPEND srcs "fonts/muse_font_ja_12.c" "fonts/muse_font_ja_14.c" "fonts/muse_font_ja_16.c"
+                         "fonts/muse_font_ja_20.c" "fonts/muse_font_ja_23.c" "fonts/muse_font_ja_28.c")
+    endif()
     # The v1.0 UI's type at the panel's size (muse_type.c, tools/muse/gen_ui_assets.py):
     # only the board's own set, with CONFIG_MUSE_UI_PANEL_TYPE.
     set(type_px "")
