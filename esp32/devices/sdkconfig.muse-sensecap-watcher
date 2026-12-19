@@ -22,6 +22,16 @@ CONFIG_MUSE_DEVICE_MODEL_NAME="Seeed SenseCAP Watcher"
 CONFIG_MUSE_BOARD_SENSECAP_WATCHER=y
 CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
 CONFIG_ESPTOOLPY_FLASHSIZE="32MB"
+# partitions_muse.csv's 16 MB plus fonts in the second 16 MB: a full CJK font
+# the UI loads at boot (components/muse/muse_dyn_font.c), through LVGL's
+# memory-mapped file system, which needs a drive letter of its own ('M').
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_muse_32mb.csv"
+CONFIG_LV_USE_FS_MEMFS=y
+CONFIG_LV_FS_MEMFS_LETTER=77
+# The fonts partition starts at 16 MB; quad flash maps addresses past 16 MB
+# only with 32-bit cache addressing, an experimental bootloader option.
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y
 
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
@@ -82,3 +92,7 @@ CONFIG_MUSE_STATIC_BUFFERS_IN_PSRAM=y
 CONFIG_PM_LIGHT_SLEEP_CALLBACKS=y
 CONFIG_PM_PROFILING=y
 
+
+# CONFIG_MUSE_UI_LANG_EN is not set
+CONFIG_MUSE_UI_LANG_JA=y
+CONFIG_MUSE_CJK_FONT_NOTO=y
