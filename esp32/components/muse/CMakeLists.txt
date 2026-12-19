@@ -132,6 +132,10 @@ if(CONFIG_MUSE_ENABLED)
     elseif(CONFIG_MUSE_CJK_FONT)
         list(APPEND srcs "fonts/muse_font_cjk_16.c")
     endif()
+    if(CONFIG_MUSE_CJK_FONT_NOTO OR CONFIG_MUSE_UI_LANG_JA)
+        # The fonts partition's full CJK font, those fonts' last fallback
+        list(APPEND srcs "muse_dyn_font.c")
+    endif()
     if(CONFIG_MUSE_LATIN_FONT)
         list(APPEND srcs "fonts/muse_font_latin_16.c")   # captions with accented letters
     endif()

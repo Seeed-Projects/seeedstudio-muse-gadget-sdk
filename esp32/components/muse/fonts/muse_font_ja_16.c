@@ -5300,6 +5300,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
  *  PUBLIC FONT
  *----------------*/
 
+/*The fonts partition's full CJK font (muse_dyn_font.c)*/
+extern lv_font_t muse_dyn_font_slot;
+
 /*Initialize a public general font descriptor*/
 #if LVGL_VERSION_MAJOR >= 8
 const lv_font_t muse_font_ja_16 = {
@@ -5319,7 +5322,7 @@ lv_font_t muse_font_ja_16 = {
 #endif
     .dsc = &font_dsc,          /*The custom font data. Will be accessed by `get_glyph_bitmap/dsc` */
 #if LV_VERSION_CHECK(8, 2, 0) || LVGL_VERSION_MAJOR >= 9
-    .fallback = NULL,
+    .fallback = &muse_dyn_font_slot,
 #endif
     .user_data = NULL,
 };

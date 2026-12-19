@@ -62,6 +62,7 @@
 #include "muse_chat.h"
 #include "muse_console.h"
 #include "muse_lang.h"
+#include "muse_dyn_font.h"
 #include "muse_link.h"
 #include "muse_mem.h"
 #include "muse_menu.h"
@@ -4374,6 +4375,11 @@ esp_err_t muse_ui_start(void)
 
     s_image_mutex = xSemaphoreCreateMutex();
     muse_board->display_lock(-1);
+#if MUSE_DYN_FONT
+    /* The fonts partition's CJK font, behind the Japanese and CJK fonts: needs
+     * LVGL (display_start() above) and comes before the first label. */
+    muse_dyn_font_load();
+#endif
     /* Until someone picks a Text size, replies keep the size they had before
      * there was one: Montserrat 14 on a small screen's full-screen page,
      * unscii-16 (doubled from 400 px) on a bigger screen's. Brazilian

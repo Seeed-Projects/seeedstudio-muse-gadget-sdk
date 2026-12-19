@@ -18,7 +18,8 @@
 # components/muse/muse_lang.c use, plus the degree sign and the ellipsis the
 # settings pages draw, at Montserrat's menu sizes and at 23 px for the panel
 # type sets' title and label roles. muse_lang_montserrat() makes each the
-# fallback of LVGL's font of its size. Needs curl, shasum, python3 and npx.
+# fallback of LVGL's font of its size, and each falls back to the fonts
+# partition's full CJK font. Needs curl, shasum, python3 and npx.
 set -eu
 
 HERE="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -54,6 +55,22 @@ print(",".join(hex(c) for c in sorted(cps)))
 PYEOF
 )
 
+# Each font falls back to the fonts partition's full CJK font
+# (components/muse/muse_dyn_font.c) for what its subset lacks.
+slot_fallback() {
+    python3 -c '
+import sys
+src = sys.stdin.read()
+decl = "/*Initialize a public general font descriptor*/\n"
+for old in ("    .fallback = NULL,\n", decl):
+    if src.count(old) != 1:
+        sys.exit("lv_font_conv output changed: no single %r" % old)
+src = src.replace("    .fallback = NULL,\n", "    .fallback = &muse_dyn_font_slot,\n")
+src = src.replace(decl, "/*The fonts partition\x27s full CJK font (muse_dyn_font.c)*/\n"
+                        "extern lv_font_t muse_dyn_font_slot;\n\n" + decl)
+sys.stdout.write(src)'
+}
+
 for PX in 12 14 16 20 23 28; do
     OUT="$FONTS/muse_font_ja_$PX.c"
     npx -y lv_font_conv@1.5.3 --font "$TMP/noto.otf" --size "$PX" --bpp 4 \
@@ -70,6 +87,6 @@ for PX in 12 14 16 20 23 28; do
  */
 
 EOF
-      sed -e 's|#include "lvgl/lvgl.h"|#include "lvgl.h"|' -e "s|$TMP/||g" "$TMP/font.c"; } > "$OUT"
+      sed -e 's|#include "lvgl/lvgl.h"|#include "lvgl.h"|' -e "s|$TMP/||g" "$TMP/font.c" | slot_fallback; } > "$OUT"
     echo "wrote $OUT"
 done
