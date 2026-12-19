@@ -37,7 +37,7 @@ GADGET_NAME = "MuseGadget-A1B2C3"
 # Each language's tables, and the Montserrat letter fonts its menu falls back on.
 LANGUAGES = {
     "vi": ("#if CONFIG_MUSE_UI_LANG_VI\n", "#elif CONFIG_MUSE_UI_LANG_PT_BR\n", "muse_font_vi", (12, 14, 20, 28)),
-    "pt_br": ("#elif CONFIG_MUSE_UI_LANG_PT_BR\n", "#endif /* language tables */", "muse_font_pt", (12, 14, 16, 20, 28)),
+    "pt_br": ("#elif CONFIG_MUSE_UI_LANG_PT_BR\n", "#elif CONFIG_MUSE_UI_LANG_JA\n", "muse_font_pt", (12, 14, 16, 20, 28)),
 }
 
 
