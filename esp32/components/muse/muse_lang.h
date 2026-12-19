@@ -55,6 +55,10 @@ bool muse_lang_showable(const char *text);
  * on, or `font` itself. */
 const lv_font_t *muse_lang_montserrat(const lv_font_t *font);
 
+/* The language's letter font at px, falling back to `fallback` (the panel
+ * type sets' symbols), or `fallback` itself where the language has none. */
+const lv_font_t *muse_lang_letters(int px, const lv_font_t *fallback);
+
 /* A label's font for its text: `plain` (unscii), or the caption font if the
  * text has accented letters (CONFIG_MUSE_LATIN_FONT). */
 const lv_font_t *muse_lang_label_font(const char *text, const lv_font_t *plain);

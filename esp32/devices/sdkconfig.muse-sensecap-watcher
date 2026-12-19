@@ -81,3 +81,4 @@ CONFIG_MUSE_STATIC_BUFFERS_IN_PSRAM=y
 # actually slept, and how long each power lock kept the chip awake.
 CONFIG_PM_LIGHT_SLEEP_CALLBACKS=y
 CONFIG_PM_PROFILING=y
+

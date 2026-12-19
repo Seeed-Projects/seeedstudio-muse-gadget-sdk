@@ -55,6 +55,19 @@ for a larger time, about 94 KB of flash (the apps overlay does).
 Montserrat is by Julieta Ulanovsky and the Montserrat Project Authors, under
 the SIL Open Font License, version 1.1.
 
+`muse_font_ja_12.c`, `_14.c`, `_16.c`, `_20.c`, `_23.c` and `_28.c` are Noto
+Sans JP Medium subsets holding only the glyphs the Japanese tables in
+`muse_lang.c` use, plus the degree sign and the ellipsis, 4 bpp, built in
+only with `CONFIG_MUSE_UI_LANG_JA`. `muse_lang_montserrat()` makes each the
+fallback of LVGL's Montserrat of its size, for the menu, the pairing card
+and the touch settings pages; 23 px serves the panel type sets' title and
+label roles there. `tools/muse/gen_ja_font.sh` regenerates them from Noto
+Sans JP Medium at the same fixed noto-cjk commit as
+`muse_font_cjk_noto_16.c`, and stops if the download's SHA-256 is not the
+one it names. Noto Sans JP is by Adobe and Google
+(https://github.com/notofonts/noto-cjk), licensed under the SIL Open Font
+License, version 1.1; `LICENSE-noto-cjk.txt` has the license in full.
+
 `muse_font_pt_12.c`, `_14.c`, `_16.c`, `_20.c` and `_28.c` are Montserrat
 Medium's 26 Portuguese letters (À-Ã, Ç, É, Ê, Í, Ó-Õ, Ú, Ü and their lower
 case) at the same sizes plus 16 px, which the touch settings pages use, built

@@ -23,6 +23,22 @@ OUT="$HERE/components/muse/fonts/muse_font_cjk_noto_16.c"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+# The font falls back to the fonts partition's full CJK font
+# (components/muse/muse_dyn_font.c) for what it lacks.
+slot_fallback() {
+    python3 -c '
+import sys
+src = sys.stdin.read()
+decl = "/*Initialize a public general font descriptor*/\n"
+for old in ("    .fallback = NULL,\n", decl):
+    if src.count(old) != 1:
+        sys.exit("lv_font_conv output changed: no single %r" % old)
+src = src.replace("    .fallback = NULL,\n", "    .fallback = &muse_dyn_font_slot,\n")
+src = src.replace(decl, "/*The fonts partition\x27s full CJK font (muse_dyn_font.c)*/\n"
+                        "extern lv_font_t muse_dyn_font_slot;\n\n" + decl)
+sys.stdout.write(src)'
+}
+
 curl -fsSL -o "$TMP/noto.otf" \
     "https://github.com/notofonts/noto-cjk/raw/main/Sans/SubsetOTF/SC/NotoSansSC-Medium.otf"
 HANZI=$(python3 -c '
@@ -37,5 +53,5 @@ print(",".join(hex(c) for c in sorted(cps)))')
 npx -y lv_font_conv@1.5.3 --font "$TMP/noto.otf" --size 16 --bpp 4 \
     --format lvgl --lv-font-name muse_font_cjk_noto_16 --no-compress \
     -r 0x3000-0x30FF -r 0xFF00-0xFFEF -r "$HANZI" -o "$TMP/font.c"
-sed -e 's|#include "lvgl/lvgl.h"|#include "lvgl.h"|' -e "s|$TMP/||g" "$TMP/font.c" > "$OUT"
+sed -e 's|#include "lvgl/lvgl.h"|#include "lvgl.h"|' -e "s|$TMP/||g" "$TMP/font.c" | slot_fallback > "$OUT"
 echo "wrote $OUT"

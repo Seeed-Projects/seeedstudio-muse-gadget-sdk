@@ -16,7 +16,7 @@ limitations under the License.
 
 # Muse Gadgets for Seeed Studio devices
 
-[中文](README.zh-CN.md)
+[中文](README.zh-CN.md) / [日本語](README.ja-JP.md)
 
 <p align="center">
   <picture>
